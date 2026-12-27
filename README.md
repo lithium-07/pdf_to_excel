@@ -38,17 +38,37 @@ pip install -e ".[llm]"
 
 ## Usage
 
-### Convert a single bank statement PDF
+### Option 1: Drag-and-Drop Web UI (Recommended)
+
+Launch the local web interface (opens in your browser, 100% offline/local — your bank statements never leave your machine):
+
+```bash
+pdf-to-excel-ui
+```
+
+- Drag and drop one or multiple bank statement PDFs at once
+- Auto-detects each bank and shows instant **RECONCILED · 100%** audit proof (balance chain, opening/closing balance, totals, counts)
+- Searchable live preview of parsed rows right in the browser
+- Download individual `.xlsx` files or one **Combined Workbook** across all uploaded statements
+
+Custom port or headless mode:
+```bash
+pdf-to-excel-ui --port 8765 --no-browser
+```
+
+### Option 2: Command-Line Interface
+
+#### Convert a single bank statement PDF
 ```bash
 pdf-to-excel statement.pdf -o statement.xlsx
 ```
 
-### Batch-convert an entire folder of statements (one Excel file per PDF)
+#### Batch-convert an entire folder of statements (one Excel file per PDF)
 ```bash
 pdf-to-excel ./statements/ -o ./excel_out/ --strict
 ```
 
-### Combine multiple bank statements into a single workbook
+#### Combine multiple bank statements into a single workbook
 ```bash
 pdf-to-excel ./statements/ --combine -o all_banks.xlsx --strict
 ```
@@ -57,12 +77,12 @@ Produces:
 - **`All Transactions`**: Unified chronological ledger across all banks
 - **Per-bank tabs**: Dedicated formatted sheet per account with live Excel `=SUM(...)` formulas
 
-### Verify reconciliation only (no Excel written)
+#### Verify reconciliation only (no Excel written)
 ```bash
 pdf-to-excel --verify-only ./statements/
 ```
 
-### Optional DeepSeek LLM fallback (only if a future bank template breaks)
+#### Optional DeepSeek LLM fallback (only if a future bank template breaks)
 ```bash
 export DEEPSEEK_API_KEY="sk-..."
 pdf-to-excel new_bank.pdf -o new_bank.xlsx --llm-fallback --strict

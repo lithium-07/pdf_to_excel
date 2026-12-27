@@ -178,6 +178,37 @@ class TestExporter:
         assert wb2["All Transactions"].max_row == 7  # header + 6 rows
 
 
+class TestWebAPI:
+    def test_index_and_banks_endpoints(self):
+        from fastapi.testclient import TestClient
+        from pdf_to_excel.web import app
+
+        client = TestClient(app)
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert "Statement Ledger" in resp.text
+
+        banks_resp = client.get("/api/banks")
+        assert banks_resp.status_code == 200
+        codes = {b["code"] for b in banks_resp.json()["banks"]}
+        assert codes == {"axis", "canara", "hdfc", "icici", "indusind", "rbl", "ubi"}
+
+    def test_rejects_non_pdf_upload(self):
+        from fastapi.testclient import TestClient
+        from pdf_to_excel.web import app
+
+        client = TestClient(app)
+        resp = client.post(
+            "/api/convert",
+            files={"files": ("notes.txt", b"hello", "text/plain")},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["statements"] == []
+        assert len(body["errors"]) == 1
+        assert "Only PDF" in body["errors"][0]["error"]
+
+
 @pytest.mark.skipif(
     not os.getenv("BANK_STATEMENT_DIR"),
     reason="Set BANK_STATEMENT_DIR to run integration reconciliation tests against local PDFs.",
