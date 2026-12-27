@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+
+# Never commit real bank statements or exported ledgers
+*.pdf
+*.PDF
+*.xlsx
+*.xls
+*.csv
+samples/
+output/
+tmp/
