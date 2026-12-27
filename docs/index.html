@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statement Ledger — Client-Side Bank PDF to Verified Excel</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123D5E'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Convert Indian bank statement PDFs into mathematically reconciled Excel workbooks 100% inside your browser — zero servers, zero uploads."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <h1>Statement Ledger</h1>
+        <p class="brand-subtitle">
+          Convert bank statement PDFs into verified Excel workbooks with row-by-row balance reconciliation.
+        </p>
+      </div>
+      <div class="privacy-note" title="Your PDFs are parsed inside this browser tab and never uploaded to any server">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>100% Browser-Only · Zero Uploads</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="workbench" aria-label="Upload bank statements">
+        <div
+          id="dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Drop bank statement PDF files here or click to browse"
+        >
+          <input
+            id="file-input"
+            type="file"
+            accept=".pdf,application/pdf"
+            multiple
+            hidden
+          />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 12 15 15"></polyline>
+            </svg>
+          </div>
+          <p class="dropzone-title">Drop your bank statement PDFs here</p>
+          <p class="dropzone-hint">
+            Drag one or multiple statements at once, or <strong>browse files</strong>
+          </p>
+          <div class="supported-banks">
+            Auto-detects: Axis · Canara · HDFC · ICICI · IndusInd · RBL · Union Bank of India
+          </div>
+        </div>
+
+        <div id="queue-section" class="queue-section">
+          <div class="queue-header">
+            <span id="queue-count" class="queue-title">0 files selected</span>
+            <button id="clear-queue-btn" type="button" class="btn btn-ghost">Clear all</button>
+          </div>
+          <ul id="file-list" class="file-list"></ul>
+        </div>
+
+        <div class="controls-bar">
+          <div class="options-group">
+            <label class="control-toggle" for="opt-chronological">
+              <input id="opt-chronological" type="checkbox" checked />
+              <span>Sort oldest to newest</span>
+            </label>
+
+            <label class="control-select-wrap" for="opt-bank">
+              <span>Bank:</span>
+              <select id="opt-bank" class="control-select">
+                <option value="auto">Auto-detect</option>
+                <option value="axis">Axis Bank</option>
+                <option value="canara">Canara Bank</option>
+                <option value="hdfc">HDFC Bank</option>
+                <option value="icici">ICICI Bank</option>
+                <option value="indusind">IndusInd Bank</option>
+                <option value="rbl">RBL Bank</option>
+                <option value="ubi">Union Bank of India</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions-group">
+            <button id="convert-btn" type="button" class="btn btn-primary" disabled>
+              <span id="convert-btn-label">Verify &amp; Convert to Excel</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results-section" class="results-section" aria-live="polite">
+        <div class="results-toolbar">
+          <h2 id="results-heading" class="results-heading">Reconciliation Results</h2>
+          <button
+            id="download-combined-btn"
+            type="button"
+            class="btn btn-primary btn-sm"
+            style="display: none;"
+          >
+            Download Combined Workbook (.xlsx)
+          </button>
+        </div>
+
+        <div id="errors-container"></div>
+        <div id="statement-list" class="statement-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

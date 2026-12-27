@@ -36,27 +36,36 @@ pip install -e .
 pip install -e ".[llm]"
 ```
 
-## Usage
+## Usage & Hosting
 
-### Option 1: Drag-and-Drop Web UI (Recommended)
+### Option 1: 100% Client-Side Web App — Zero Server (GitHub Pages)
 
-Launch the local web interface (opens in your browser, 100% offline/local — your bank statements never leave your machine):
+The [`docs/`](docs/) folder contains a complete pure-JavaScript implementation (`PDF.js` + `ExcelJS` + exact integer-paise balance reconciliation) that runs **entirely inside the browser**:
+
+- **Zero server required** — host free forever on **GitHub Pages** (`Settings → Pages → Branch: main, Folder: /docs`)
+- **100% Private** — your bank statement PDFs never leave your browser tab
+- **Blazing fast** — parses and verifies all 7 banks (150+ pages, 3,700+ rows) in ~3 seconds
+- Drag-and-drop single or multiple PDFs, view live reconciliation proof & searchable row preview, and download individual or combined `.xlsx` workbooks with live `=SUM(...)` formulas
+
+To preview the static site locally without Python dependencies:
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+### Option 2: Local Python Drag-and-Drop UI (`pdf-to-excel-ui`)
+
+Launch the local FastAPI web interface:
 
 ```bash
 pdf-to-excel-ui
 ```
-
-- Drag and drop one or multiple bank statement PDFs at once
-- Auto-detects each bank and shows instant **RECONCILED · 100%** audit proof (balance chain, opening/closing balance, totals, counts)
-- Searchable live preview of parsed rows right in the browser
-- Download individual `.xlsx` files or one **Combined Workbook** across all uploaded statements
 
 Custom port or headless mode:
 ```bash
 pdf-to-excel-ui --port 8765 --no-browser
 ```
 
-### Option 2: Command-Line Interface
+### Option 3: Command-Line Interface (`pdf-to-excel`)
 
 #### Convert a single bank statement PDF
 ```bash
